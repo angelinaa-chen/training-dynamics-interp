@@ -1,4 +1,4 @@
-# Emergence and Causal Role of Representations During Training
+# Tracking the Emergence and Causal Role of Internal Representations
 
 **Does a language model use a piece of information as soon as it can represent it?**
 
