@@ -7,7 +7,7 @@ a grammatical feature (starting with the singular/plural number of a sentence's 
 becomes *readable* from the model's internal values, and when the model first *relies on it* to
 predict the right verb. The headline measurement is the **lag** between those two moments.
 
-Team: Falak Raheja, Angelina Chen, Amy Wang. Full proposal: [docs/proposal.md](docs/proposal.md).
+Team: Angelina Chen, Falak Raheja, Amy Wang. Full proposal: [docs/proposal.md](docs/proposal.md).
 
 ## The idea in three measurements
 
