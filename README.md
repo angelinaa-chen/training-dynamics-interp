@@ -32,28 +32,6 @@ between those two moments.
 - **Determiner-noun agreement ("this book" / "these books")** is learned much earlier than subject-verb
   agreement, but we found no clear evidence that the two share a number direction.
 
-## Contributions and significance
-
-**Contributions**
-
-- **Timing across training.** Most interpretability work studies a finished model. We follow the same model
-  through training and measure when a feature becomes readable and when the model starts to depend on it, and
-  we report the gap between them as the lag.
-- **Careful measurement.** Probes are tested on unseen nouns and compared with the untrained model. Every
-  causal test (erasing, swapping, adding the information, switching off attention heads) has a random control
-  of the same size, and a distractor noun checks that the causal test can answer "no".
-- **A pipeline and open results.** Training, probing, interventions and lag analysis in one codebase, with
-  every checkpoint and result file released.
-
-**Why it matters.** Finding a feature inside a model does not show the model uses it. Here the number was
-readable almost immediately but only used thousands of steps later, so probing alone would have overstated
-what the model depends on.
-
-**What this does not show.** That readable does not mean used is not new; earlier work raises it (see the
-report's references). What is new is the timing across training. The models are small and the skill is only
-partly learned, there are three seeds, and one skill was studied end to end. The determiner-noun test was
-inconclusive, so we make no claim about a general rule.
-
 ## Method
 
 ![What is measured](docs/img/fig_method.png)
@@ -100,6 +78,44 @@ lag   = t_use - t_dec
 
 A feature that is readable but never used, such as the distractor noun's number, shows up as a decodability
 onset with no causal onset.
+
+## Contributions and significance
+
+**Contributions**
+
+- **Timing across training.** Most interpretability work studies a finished model. We follow the same model
+  through training and measure when a feature becomes readable and when the model starts to depend on it, and
+  we report the gap between them as the lag.
+- **Careful measurement.** Probes are tested on unseen nouns and compared with the untrained model. Every
+  causal test (erasing, swapping, adding the information, switching off attention heads) has a random control
+  of the same size, and a distractor noun checks that the causal test can answer "no".
+- **A pipeline and open results.** Training, probing, interventions and lag analysis in one codebase, with
+  every checkpoint and result file released.
+
+**Why it matters.** Probing is the standard way to ask what a model "knows": train a classifier to read a
+property from the model's internal values, and if it works, say the model has it. Our result shows how
+misleading that can be. The subject's number was readable by about step 200, but the model did not depend on it
+until 1,400 to 3,000 steps later. A probe alone would have said the model used number from the start.
+
+That changes how results should be read and used:
+
+- **Reading interpretability results.** "A probe can read X from the model" does not mean "the model uses X".
+  Before claiming a model relies on a feature, change the feature and check that the behavior changes, against
+  a random change of the same size.
+- **Studying when models learn things.** If you track training with probes, you may date a skill's appearance
+  thousands of steps too early. The same feature gave two very different answers to "when did it appear?"
+  depending on whether we asked the probe or the causal test.
+- **Editing or steering a model.** Changing a feature only works where the model uses it. Adding the number
+  direction flipped the verb choice 90 to 97 percent of the way at the right positions and layers, and
+  far less elsewhere (about 0 to 0.3), so the same tests show where an edit will take effect.
+
+A simple recipe follows from this: probe first, then erase, swap or add the feature with controls, and report
+both.
+
+**What this does not show.** That readable does not mean used is not new; earlier work raises it (see the
+report's references). What is new is the timing across training. The models are small and the skill is only
+partly learned, there are three seeds, and one skill was studied end to end. The determiner-noun test was
+inconclusive, so we make no claim about a general rule.
 
 ## Reproduce
 
