@@ -101,7 +101,8 @@ Extra tests: `tdi.interventions.steering` (adding the number direction) and `tdi
 configs/         base.yaml (WikiText-103), synthetic_debug.yaml (generated grammar)
 src/tdi/         model, training, data, agreement evals, probing/, interventions/, analysis/
 tests/           pytest suite
-docs/            proposal and report figures
+docs/            proposal and figures
+report/          final report (LaTeX source, PDF, figures)
 ```
 
 ## Proposal

@@ -1,5 +1,5 @@
 """Figures for the final report. Run from the repo root:
-    PYTHONPATH=src python3 docs/report/figures/make_figures.py
+    PYTHONPATH=src python3 report/figures/make_figures.py
 Reads the run folders listed in RUNS below and writes vector PDFs next to this script."""
 from pathlib import Path
 import json
