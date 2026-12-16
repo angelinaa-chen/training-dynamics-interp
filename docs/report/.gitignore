@@ -1,0 +1,7 @@
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.pdf
+report_old_style.tex
