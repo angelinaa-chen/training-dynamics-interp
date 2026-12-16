@@ -1,8 +1,7 @@
 <h1 align="center">Tracking the Emergence and Causal Role of Internal Representations</h1>
 
 <p align="center">
-<b>Angelina Chen &nbsp;·&nbsp; Falak Raheja &nbsp;·&nbsp; Amy Wang</b><br>
-Cornell University, Ithaca, NY, USA
+<b>Angelina Chen, Falak Raheja, Amy Wang</b><br>
 </p>
 
 <p align="center">
