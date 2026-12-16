@@ -1,9 +1,13 @@
-# Tracking the Emergence and Causal Role of Internal Representations
+<h1 align="center">Tracking the Emergence and Causal Role of Internal Representations</h1>
 
-**Angelina Chen, Falak Raheja, Amy Wang**
+<p align="center">
+<b>Angelina Chen &nbsp;·&nbsp; Falak Raheja &nbsp;·&nbsp; Amy Wang</b><br>
 Cornell University, Ithaca, NY, USA
+</p>
 
-**Checkpoints and results:** [huggingface.co/angelinachen/training-dynamics-interp](https://huggingface.co/angelinachen/training-dynamics-interp) · **Proposal:** [docs/proposal.md](docs/proposal.md)
+<p align="center">
+<b>Checkpoints and results:</b> <a href="https://huggingface.co/angelinachen/training-dynamics-interp">huggingface.co/angelinachen/training-dynamics-interp</a>
+</p>
 
 ---
 
@@ -99,3 +103,7 @@ src/tdi/         model, training, data, agreement evals, probing/, interventions
 tests/           pytest suite
 docs/            proposal and report figures
 ```
+
+## Proposal
+
+The original project proposal is in [docs/proposal.md](docs/proposal.md).
