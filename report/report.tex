@@ -67,19 +67,12 @@ We train small autoregressive transformer language models from scratch and use t
 
 % ---------------------------------------------------------------- Part 1
 \section{Project description}
+Our original proposal asked how language models learn: as a transformer acquires language skills, what is it acquiring, and when? The core idea was to distinguish information that a model represents from information it actually uses, since models may encode linguistic properties in their internal representations without necessarily relying on that information to make predictions. We wanted to investigate how these two capabilities emerge over the course of training.
 
-Our proposal asked how language models learn: as a transformer acquires language skills, what is it acquiring, and when? Instead of analyzing a finished, pretrained model, we planned to train a small transformer from scratch, save checkpoints throughout training, and track several linguistic properties (grammatical number, part of speech, longer-range syntax) across those checkpoints. The core idea was to separate information that a model \emph{represents} from information it actually \emph{uses}, by measuring three things for each property: behavior (does the model get the grammar right), decodability (can a linear probe read the property from the model's hidden states), and causal importance (does removing the information, or model components, hurt behavior, compared with random controls).
+In order to collect data on the emergence of these capabilities, we decided to train small transformers from scratch ourselves to facilitate benchmarking. The specific properties we aimed to target were grammatical number (whether a word is singular or plural), part of speech, and longer-range syntax (grammatical relationships between words separated by intervening information).
 
-Building this showed us what the project really was. Subject-verb agreement (``the key is'' versus ``the keys are'') turned out to be the cleanest place to start, because every sentence has one correct and one incorrect verb form, so we made it the first skill and let the other properties follow. The headline quantity became the \textbf{lag}, the number of training steps between the point when the subject's number becomes readable from the model's internal values and the point when the model starts to rely on it:
-\begin{equation}
-\text{lag} \;=\; t_{\text{use}} - t_{\text{dec}},
-\end{equation}
-where $t_{\text{dec}}$ is the training step at which a probe can first read the number (the step at which probe accuracy reaches half of its total change), and $t_{\text{use}}$ is the step at which the model first relies on it (the step at which the effect of erasing the number reaches half of its total change). Written out, with $A(s)$ the probe accuracy and $E(s)$ the effect of erasing the number at training step $s$, and $S$ the last training step:
-\begin{align}
-t_{\text{dec}} &= \min\left\{\, s \;:\; \frac{A(s) - A(0)}{A(S) - A(0)} \ge \tfrac{1}{2} \right\}, \\
-t_{\text{use}} &= \min\left\{\, s \;:\; \frac{E(s) - E(0)}{E(S) - E(0)} \ge \tfrac{1}{2} \right\}.
-\end{align}
-In practice a curve must also stay past the halfway point for the next three checkpoints (see the Methods). We read the number at the subject word and at the last word before the verb, where the verb must be chosen, and used the number of a nearby distractor noun as a control: it is irrelevant to the correct verb, so it should be readable without being used. Figure~\ref{fig:method} sketches what is measured on one sentence. Several choices changed along the way. WikiText-2 (about 2M tokens) was too small for the agreement constructions we wanted, so we moved to WikiText-103 (about 136M tokens) and added a generated grammar with known correct answers as a fast second setting. Our causal toolkit grew beyond component ablation to removing the number information from hidden states (linear concept erasure), swapping hidden states between sentences that differ only in subject number (activation patching), and adding the number information (steering). Erasing at every position broke the model in general, so we now erase at one position at a time. And because one training run is only one sample, we train several models with different random seeds, so the lag comes with a measure of its variability. A part-of-speech probe was built but turned out to be uninformative (see the Discussion), and longer-range syntax is not finished.
+For each property, we proposed measuring three aspects of learning: behavior (whether the model makes grammatically correct predictions), decodability (whether a linear probe can read the property from the model's hidden states), and causal importance (whether removing information or disabling model components hurts behavioral performance relative to random controls). By tracking these three measurements throughout training, we hoped to better understand the relationship between the acquisition of linguistic knowledge and its functional use.
+
 
 \begin{figure}[t]
 \centering
@@ -88,7 +81,15 @@ In practice a curve must also stay past the halfway point for the next three che
 \label{fig:method}
 \end{figure}
 
-The WikiText-103 results are now reported across three models with different random seeds, and the test that adds the number information was run on all three. We also added a second kind of agreement, determiner-noun agreement (``this book'' versus ``these books''), to test whether the same number signal is shared across skills; the answer was less clear than we hoped (see Figure~\ref{fig:det}). Bracket and quote closing, planned as a longer-range test, was not finished.
+\subsection{Evolution of the project}
+
+As the project progressed, we narrowed our main focus to grammatical number, specifically subject-verb agreement (“the key is” versus “the keys are”). Subject-verb agreement provided the clearest starting point because each test sentence has one correct and one incorrect verb form, allowing us to directly measure the model's grammatical preferences. Our primary metric became the lag, defined as the number of training steps between the emergence of decodability and the emergence of causal use. Quantifying this gap allowed us to investigate whether the model acquires linguistic information before it learns to rely on it.
+
+Several aspects of our experimental design changed to better support evaluation. We found that our originally proposed dataset, WikiText-2 (about 2M tokens), was too small for the agreement constructions we wanted to study, so we transitioned to WikiText-103 (about 136M tokens). We also generated a synthetic grammar as a secondary dataset, providing a more controlled environment with known grammatical rules and faster training times. To assess whether the measured lag was consistent across training runs, we trained multiple models with different random seeds.
+
+We also expanded our original set of causal interventions beyond component ablation to include removing number information from hidden states (linear concept erasure), swapping hidden states between sentences that differ only in subject number (activation patching), and adding number information to hidden states (steering). These complementary interventions allowed us to develop a more comprehensive understanding of how the model uses grammatical number while strengthening our causal evidence. During experimentation, we found that erasing number information at every token position disrupted the model's overall performance, making it difficult to isolate its causal effect on subject-verb agreement. We therefore restricted erasure to one position at a time.
+
+While grammatical number became the primary focus of our project, we also extended our investigation to determiner-noun agreement (“this book” versus “these books”) to explore whether the same number representation is shared across grammatical skills. Of the other linguistic properties in our original proposal, we developed a part-of-speech probe that ultimately proved uninformative. Our experiments on longer-range syntax, including bracket and quotation closing, remain incomplete. Ultimately, our project shifted from a broad investigation of the emergence of several linguistic properties to a more in-depth investigation of the relationship between representation and causal use of grammatical number.
 
 \subsection{Key aspects of AI}
 
@@ -134,7 +135,25 @@ Causal use & Does the model depend on it? & Erase or swap the information, or sw
 
 \textbf{Controls.} Probes are tested on nouns they never saw in training, so they cannot succeed by memorizing words, and the untrained model gives the level that chance and random structure alone produce. Every causal intervention is paired with random controls (erasing a random subspace of the same size, steering along a random direction of the same length, ablating random heads), and head ablation picks the heads on one set of sentences and is scored on another. We also measured how much erasing everywhere increases language-modeling loss, to tell a specific effect from general damage.
 
-\textbf{Onset and lag.} To compare moments in training on equal terms, we defined each curve's onset as the first step at which it has covered half of its total change and stays there for the next three checkpoints, with minimum changes required (at least 0.1 in probe accuracy; at least 1 nat for a causal effect) so that noise is not reported as an onset. The lag is the causal onset minus the decodability onset. The half-way rule was fixed before any lags were computed. The minimum-change requirements, and the choice to measure decodability by accuracy against the untrained model instead of accuracy minus a control-task probe, were added after early results showed noise-sized effects being reported as onsets and the control task being as easy as the real task; we discuss this under limitations.
+\textbf{Onset and lag.} 
+Our primary metric, the \textbf{lag}, measures the number of
+training steps between the emergence of decodability and causal use:
+\begin{equation}
+    \text{lag} = t_{\text{use}} - t_{\text{dec}}.
+\end{equation}
+We define $t_{\text{dec}}$ and $t_{\text{use}}$ as the earliest
+steps at which probe accuracy $A(s)$ and the causal effect of
+number erasure $E(s)$ reach half of their respective total changes
+over training, where $S$ is the final training step:
+\begin{align}
+    t_{\text{dec}} &= \min\left\{s :
+    \frac{A(s)-A(0)}{A(S)-A(0)} \geq \tfrac{1}{2}\right\}, \\
+    t_{\text{use}} &= \min\left\{s :
+    \frac{E(s)-E(0)}{E(S)-E(0)} \geq \tfrac{1}{2}\right\}.
+\end{align}
+To account for noise and temporary fluctuations, we require each measurement to remain at or above its halfway threshold for thenext three checkpoints, with a minimum total change of 0.1 in probe accuracy and 1 nat in causal effect. A positive lag indicates that decodability precedes causal use under these criteria.
+
+To compare moments in training on equal terms, we defined each curve's onset as the first step at which it has covered half of its total change and stays there for the next three checkpoints, with minimum changes required (at least 0.1 in probe accuracy; at least 1 nat for a causal effect) so that noise is not reported as an onset. The lag is the causal onset minus the decodability onset. The half-way rule was fixed before any lags were computed. The minimum-change requirements, and the choice to measure decodability by accuracy against the untrained model instead of accuracy minus a control-task probe, were added after early results showed noise-sized effects being reported as onsets and the control task being as easy as the real task; we discuss this under limitations.
 
 \subsection{Results on the generated grammar (3 seeds)}
 
