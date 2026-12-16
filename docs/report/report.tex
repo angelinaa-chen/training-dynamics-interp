@@ -1,0 +1,309 @@
+%%%%%%%% Final report, set in the ICML 2026 template (single column). %%%%%%%%
+% Build: latexmk -pdf report.tex
+% \tbd{...} marks something still to be filled in or confirmed before submitting.
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage[preprint]{reportstyle}
+
+% Larger type and looser line spacing than the template default (11 pt on 14 pt, instead of 10 pt on 11 pt).
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{11}{14}%
+  \abovedisplayskip 9pt plus2pt minus5pt%
+  \belowdisplayskip \abovedisplayskip
+  \abovedisplayshortskip 3pt plus3pt%
+  \belowdisplayshortskip 5pt plus3pt minus3pt}
+\makeatother
+\AtBeginDocument{\normalsize}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+\definecolor{tbdcolor}{HTML}{B85C12}
+\newcommand{\tbd}[1]{\textcolor{tbdcolor}{[#1]}}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\ttdefault}{lmtt} % typewriter face for inline code (Courier metrics are not installed)
+
+% Front-matter blocks set like the template's abstract: centered bold heading, indented text.
+\newenvironment{frontblock}[1]{%
+  \centerline{\large\bf #1}%
+  \vspace{-0.12in}\begin{quote}}{\par\end{quote}\vskip 0.17in}
+
+% Reference entries: hanging indent, as in the template's bibliography.
+\newcommand{\refitem}[1]{\par\noindent\hangindent=0.15in\hangafter=1 #1\par\vspace{3pt}}
+
+\icmltitlerunning{Emergence and Causal Role of Representations During Training}
+
+\begin{document}
+\onecolumn
+
+\icmltitle{Emergence and Causal Role of Representations During Training}
+
+\begin{icmlauthorlist}
+  \icmlauthor{Angelina Chen (asc337)}{cornell}
+  \icmlauthor{Falak Raheja (fr273)}{cornell}
+  \icmlauthor{Amy Wang (ajw289)}{cornell}
+\end{icmlauthorlist}
+
+\icmlaffiliation{cornell}{Cornell University, Ithaca, NY, USA}
+
+\icmlcorrespondingauthor{Angelina Chen}{asc337@cornell.edu}
+
+\vskip 0.3in
+
+\printAffiliationsAndNotice{}
+
+\begin{frontblock}{AI keywords}
+Natural Language Processing (NLP), Transformer Models, Neural Networks, Language Modeling, Mechanistic Interpretability, Representation Learning
+\end{frontblock}
+
+\begin{frontblock}{Application setting}
+We train small autoregressive transformer language models from scratch and use them as a controlled setting for studying how internal representations develop during training. We ask when a model first encodes a grammatical property (the singular or plural number of a sentence's subject), and when it first relies on that information to choose the correct verb form.
+\end{frontblock}
+
+% ---------------------------------------------------------------- Part 1
+\section{Project description}
+
+Our proposal asked how language models learn: as a transformer acquires language skills, what is it acquiring, and when? Instead of analyzing a finished, pretrained model, we planned to train a small transformer from scratch, save checkpoints throughout training, and track several linguistic properties (grammatical number, part of speech, longer-range syntax) across those checkpoints. The core idea was to separate information that a model \emph{represents} from information it actually \emph{uses}, by measuring three things for each property: behavior (does the model get the grammar right), decodability (can a linear probe read the property from the model's hidden states), and causal importance (does removing the information, or model components, hurt behavior, compared with random controls).
+
+Building this showed us what the project really was. Subject-verb agreement (``the key is'' versus ``the keys are'') turned out to be the cleanest place to start, because every sentence has one correct and one incorrect verb form, so we made it the first skill and let the other properties follow. The headline quantity became the \textbf{lag}, the number of training steps between the point when the subject's number becomes readable from the model's internal values and the point when the model starts to rely on it:
+\begin{equation}
+\text{lag} \;=\; t_{\text{use}} - t_{\text{dec}},
+\end{equation}
+where $t_{\text{dec}}$ is the training step at which a probe can first read the number (the step at which probe accuracy reaches half of its total change), and $t_{\text{use}}$ is the step at which the model first relies on it (the step at which the effect of erasing the number reaches half of its total change). Written out, with $A(s)$ the probe accuracy and $E(s)$ the effect of erasing the number at training step $s$, and $S$ the last training step:
+\begin{align}
+t_{\text{dec}} &= \min\left\{\, s \;:\; \frac{A(s) - A(0)}{A(S) - A(0)} \ge \tfrac{1}{2} \right\}, \\
+t_{\text{use}} &= \min\left\{\, s \;:\; \frac{E(s) - E(0)}{E(S) - E(0)} \ge \tfrac{1}{2} \right\}.
+\end{align}
+In practice a curve must also stay past the halfway point for the next three checkpoints (see the Methods). We read the number at the subject word and at the last word before the verb, where the verb must be chosen, and used the number of a nearby distractor noun as a control: it is irrelevant to the correct verb, so it should be readable without being used. Figure~\ref{fig:method} sketches what is measured on one sentence. Several choices changed along the way. WikiText-2 (about 2M tokens) was too small for the agreement constructions we wanted, so we moved to WikiText-103 (about 136M tokens) and added a generated grammar with known correct answers as a fast second setting. Our causal toolkit grew beyond component ablation to removing the number information from hidden states (linear concept erasure), swapping hidden states between sentences that differ only in subject number (activation patching), and adding the number information (steering). Erasing at every position broke the model in general, so we now erase at one position at a time. And because one training run is only one sample, we train several models with different random seeds, so the lag comes with a measure of its variability. A part-of-speech probe was built but turned out to be uninformative (see the Discussion), and longer-range syntax is not finished.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_method.pdf}
+\caption{What is measured. For one saved snapshot of the model and one sentence, we take the model's hidden state at the subject word and at the last word before the verb. (a) A linear classifier tests whether singular or plural can be read from it (decodability); separately, the same hidden state is erased, swapped, or added to, and we check whether the verb choice changes (causal use). (b) Repeating this at every snapshot of training gives two curves, and the lag is the gap between their halfway points.}
+\label{fig:method}
+\end{figure}
+
+The WikiText-103 results are now reported across three models with different random seeds, and the test that adds the number information was run on all three. We also added a second kind of agreement, determiner-noun agreement (``this book'' versus ``these books''), to test whether the same number signal is shared across skills; the answer was less clear than we hoped (see Figure~\ref{fig:det}). Bracket and quote closing, planned as a longer-range test, was not finished.
+
+\subsection{Key aspects of AI}
+
+\textbf{Training a language model from scratch.} The model is a small transformer (6 layers, about 7 million parameters) trained to predict the next token of text. Because we train it ourselves, we can save snapshots at many points in training and watch the same model change, which is not possible with a finished, pretrained model.
+
+\textbf{Learned representations and probing.} As the model reads a sentence, it holds a vector of numbers (a hidden state) at each word. We ask whether a grammatical property is encoded in those vectors by training a simple linear classifier, a probe, to predict the property from them. A probe that succeeds on words it has never seen shows the information is present and easy to read out, but not that the model uses it.
+
+\textbf{Causal interventions on a model's internals.} To test use, we change the hidden states and see what happens to the model's behavior: removing the number information (linear concept erasure), swapping hidden states between sentences that differ only in subject number (activation patching), adding the number information (steering), and switching off attention heads. Each intervention is compared with a control that changes the same amount of random information. Removal tests whether the information is \emph{needed}, and adding it tests whether it is \emph{enough}.
+
+\textbf{Emergence during training.} The unifying question is about training dynamics: when, during learning, does a capability appear, and do readable representations appear before, with, or after the model begins to depend on them?
+
+% ---------------------------------------------------------------- Part 2
+\section{Evaluation}
+
+\subsection{Questions we asked}
+
+We asked five questions, each with a prediction that the data could contradict.
+\begin{enumerate}
+\item \textbf{Does the model learn agreement, and how does it appear?} On natural text, does a small model learn to choose the correct verb form, and does the skill appear abruptly or gradually? We expected it to be learned imperfectly, and to fail when a nearby noun has the opposite number.
+\item \textbf{Is number readable before it is used?} We predicted that the subject's number becomes decodable earlier than the model begins to depend on it, by a lag larger than the variation between seeds. We also predicted the reverse never happens: no feature is used before it is readable.
+\item \textbf{Is everything that is readable also used?} The number of a distractor noun is irrelevant to the correct verb. We predicted it would become readable but never be used, which shows that the causal test can answer ``no''.
+\item \textbf{Where does the number live?} At which positions and layers is the number held, and how does it travel from the subject to the place where the verb is chosen?
+\item \textbf{Is the information needed and enough?} Removing it should hurt agreement, and adding it should change the verb choice, in both cases far more than a random change of the same size.
+\end{enumerate}
+
+\subsection{How we answered them}
+
+\textbf{Models and data.} The main experiments train a 6-layer, 8-head transformer (about 7 million parameters) for 20,000 steps on WikiText-103, at 64 sequences of 256 tokens per step (about 328 million tokens, 2.4 passes over the data). Checkpoints are saved densely early, spaced out later, and added automatically when the training loss changes sharply (83 checkpoints for the first model, 14 of them added this way). A second, much smaller setting uses a generated grammar (60 nouns, 20 verb pairs, six sentence types) and a 2-layer model, where the correct mechanism is known. We trained 3 models with different random seeds on the generated grammar, and 3 on WikiText-103.
+
+\begin{table}[t]
+\caption{The three measurements.}
+\centering\fontsize{10}{12.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Measurement} & \textbf{Question} & \textbf{Method} & \textbf{Reported as}\\
+\midrule
+Behavior & Does the model choose the right verb? & Minimal pairs in six sentence types (no distractor, adverb, and prepositional or relative-clause distractors that match or mismatch the subject's number) & $\log P(\text{correct verb})$ minus $\log P(\text{wrong verb})$; accuracy; held-out perplexity\\
+Decodability & Can the subject's number be read from hidden states? & A linear probe at each layer, trained and tested on different nouns, read at the subject word, at the last word before the verb, and at a distractor noun & Test accuracy, compared with the untrained model (step 0)\\
+Causal use & Does the model depend on it? & Erase or swap the information, or switch off attention heads, at one position; compare with random controls of the same size & Drop in the log-probability margin, in nats; adding the information is reported as the fraction of the verb choice that flips\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Controls.} Probes are tested on nouns they never saw in training, so they cannot succeed by memorizing words, and the untrained model gives the level that chance and random structure alone produce. Every causal intervention is paired with random controls (erasing a random subspace of the same size, steering along a random direction of the same length, ablating random heads), and head ablation picks the heads on one set of sentences and is scored on another. We also measured how much erasing everywhere increases language-modeling loss, to tell a specific effect from general damage.
+
+\textbf{Onset and lag.} To compare moments in training on equal terms, we defined each curve's onset as the first step at which it has covered half of its total change and stays there for the next three checkpoints, with minimum changes required (at least 0.1 in probe accuracy; at least 1 nat for a causal effect) so that noise is not reported as an onset. The lag is the causal onset minus the decodability onset. The half-way rule was fixed before any lags were computed. The minimum-change requirements, and the choice to measure decodability by accuracy against the untrained model instead of accuracy minus a control-task probe, were added after early results showed noise-sized effects being reported as onsets and the control task being as easy as the real task; we discuss this under limitations.
+
+\subsection{Results on the generated grammar (3 seeds)}
+
+This setting answers whether the pipeline can find a lag at all, in a model small enough to train in minutes. Agreement jumps from chance to nearly perfect within about 70 training steps, and the step at which this happens differs a lot between seeds (798, 892, and 1,582). Table~\ref{tab:synth} gives, for each seed, the step at which each curve reaches half of its total change, and the lag between decodability and causal use. Figure~\ref{fig:curves}b shows the curves for one seed.
+
+\begin{table}[t]
+\caption{Generated grammar: step (out of 3,000) at which each curve reaches half of its total change, per seed.}
+\label{tab:synth}
+\centering\fontsize{10}{12.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}c r >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
+\toprule
+\textbf{Seed} & \textbf{Agreement onset} & \textbf{Subject number at the subject word: readable / used / lag} & \textbf{At the last word before the verb: readable / used / lag} & \textbf{Distractor number: readable / used}\\
+\midrule
+0 & 892 & 673 / 886 / \textbf{214} & 819 / 896 / \textbf{77} & 702 / never\\
+1 & 1,582 & 1,384 / 1,592 / \textbf{208} & 1,403 / 1,596 / \textbf{193} & 1,363 / never\\
+2 & 798 & 687 / 822 / \textbf{135} & 720 / 821 / \textbf{101} & 629 / never\\
+\midrule
+Mean (95\% interval) & & lag \textbf{185} (135 to 214) & lag \textbf{124} (77 to 193) & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The number was readable before it was used in all six comparisons, by about 80 to 210 steps, which is about 9 to 24\% of the time the model needs to learn agreement. The distractor noun's number became readable at about the same time as the subject's number, but erasing it never changed the verb choice by 1 nat or more (the threshold we require for ``used''), so it was readable and not used. The intervals are wide because there are only three seeds, and each seed's value is shown so that this is visible. The agreement onset itself varies by a factor of two between seeds, much more than the lag does.
+
+\subsection{Results on WikiText-103}
+
+Three models with different random seeds were trained for 20,000 steps. Tables give each seed; the figures show the first model (seed 0) unless a caption says otherwise.
+
+\subsubsection*{Question 1: agreement is learned slowly and imperfectly}
+
+Validation perplexity fell from about 8,500 (untrained) to 28.1 to 28.4 in the three models. Agreement accuracy on minimal pairs rose slowly and smoothly from chance (about 0.5) to 0.71, 0.73 and 0.75, with no sudden jump, reaching half of its gain around step 2,100, 2,700 and 3,100. At the end of training, accuracy depends strongly on the sentence type, in the same way in all three models (Table~\ref{tab:cond} and Figure~\ref{fig:where}a).
+
+\begin{table}[t]
+\caption{WikiText-103 models: agreement accuracy at the end of training, by sentence type, for each seed.}
+\label{tab:cond}
+\centering\fontsize{10}{12.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}l*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+ & \textbf{No distractor} & \textbf{Adverb} & \textbf{Distractor, same number} & \textbf{Distractor, opposite number} & \textbf{Two distractors, opposite number} & \textbf{Relative clause, opposite number}\\
+\midrule
+Seed 0 & 0.84 & 0.95 & 0.89 & 0.65 & 0.67 & 0.52\\
+Seed 1 & 0.85 & 0.96 & 0.89 & 0.62 & 0.54 & 0.46\\
+Seed 2 & 0.85 & 0.96 & 0.85 & 0.67 & 0.61 & 0.50\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The models handle simple cases and fail when a nearby noun has the opposite number, and are at chance on relative clauses. This shows it learned agreement partly, and it is why the experiments below describe a partially learned skill, not a perfect one.
+
+\subsubsection*{Question 2: the number is readable long before it is used}
+
+\begin{table}[t]
+\caption{WikiText-103, three seeds: step at which each curve reaches half of its total change, and the lag between readable and used.}
+\label{tab:wiki}
+\centering\fontsize{10}{12.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}c>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+\textbf{Seed} & \textbf{Agreement onset} & \textbf{At the subject word: readable / used / lag} & \textbf{At the last word before the verb: readable / used / lag} & \textbf{Distractor noun: readable / used}\\
+\midrule
+0 & 3,096 & 175 / 2,420 / \textbf{2,245} & 287 / 3,293 / \textbf{3,006} & 189 / never\\
+1 & 2,134 & 178 / 1,782 / \textbf{1,603} & 354 / 2,322 / \textbf{1,968} & 168 / never\\
+2 & 2,697 & 242 / 1,609 / \textbf{1,367} & 324 / 2,573 / \textbf{2,249} & 160 / never\\
+\midrule
+Mean (range) & 2,642 (2,134 to 3,096) & lag \textbf{1,738} (1,367 to 2,245) & lag \textbf{2,408} (1,968 to 3,006) & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Figure~\ref{fig:curves}a shows the three curves for the first model, and Figure~\ref{fig:seeds} shows the lag in every model. A probe could read the subject's number from the hidden states by about step 175 to 350 (accuracy rising from about 0.5 for the untrained model to 0.97 or higher), but erasing the number only started to hurt agreement around steps 1,600 to 3,300, close to when the behavior itself appears (steps 2,100 to 3,100). The number was readable before it was used in all six comparisons, by 1,400 to 3,000 steps, which is 10 to 20 times the lag in the generated grammar. The model therefore stores the number for thousands of steps before the verb choice depends on it. Reading a feature out of a model, on its own, would have suggested that the model uses it from the start. As in the generated grammar, the intervals are wide with three seeds, and the agreement onset itself varies by about 1.5 times between seeds.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_curves.pdf}
+\caption{When the number becomes readable and when it is used, read at the subject word. Each curve is rescaled from its starting value (0) to its final value (full). The dotted vertical lines mark the step at which the readable (orange) and used (green) curves reach half of their total change, and the arrow is the lag. (a) WikiText-103 model, seed 0: the number is readable almost at once but is used only when agreement behavior (blue, dotted) appears. (b) Generated grammar, seed 0: the transition is sharp and the lag is short.}
+\label{fig:curves}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_seeds.pdf}
+\caption{The lag in every model, read at the subject word: the step at which the number becomes readable (orange) and the step at which it is used (green), with the lag written above each pair. (a) The three WikiText-103 models. (b) The three generated-grammar models. In all six models the number is readable first; the gap is far larger on real text.}
+\label{fig:seeds}
+\end{figure}
+
+\subsubsection*{Question 3: readable does not mean used}
+
+The distractor noun's number was just as readable as the subject's, from about step 160 to 190, but in all three models erasing it never hurt agreement (the change was about $-0.3$ nats, slightly helpful if anything). A comparison of erasure choices makes the same point: in the first model, erasing the number direction at \emph{every} position raised language-modeling loss by 0.3 to 1.2 nats at the most affected layer, against 0.03 for erasing a random subspace, so it damaged the model generally and could not show what the model relies on. Erasing it only at the position being tested did not have this problem, which is the version we use.
+
+\subsubsection*{Question 4: where the number lives}
+
+Swapping hidden states between a sentence and the same sentence with the subject's number flipped shows where the number is held (Figure~\ref{fig:where}b). At the subject word, swapping in the early layers flips the verb choice almost completely (0.97, 0.97, 0.95, 0.90 for layers 0 to 3 in the first model, where 1 means fully flipped), and swapping in the later layers barely matters (0.28, 0.29, 0.20 for layers 4 to 6). At the last word before the verb the pattern reverses: little effect early (about 0.2) and a large effect late (0.84, 0.90, 1.00 for layers 4 to 6). The number is read at the subject in the early layers and carried to the position where the verb is chosen by layers 4 to 6. The other two models show the same pattern (layers 0 to 3 at the subject word give 0.96 to 1.00, and the last word's late layers give 0.96 to 1.02, though the switch from early to late layers comes one layer later in the third model). Separately, switching off the two most important attention heads reduced the agreement margin by 0.95 nats out of 1.23, 0.78 out of 1.04, and 1.19 out of 1.39 in the three models, against 0.02 to 0.15 for random pairs of heads, so a few heads do most of the work.
+
+\subsubsection*{Question 5: the number information is needed and enough}
+
+Erasing the subject's number at the subject word or the last word reduced the model's preference for the correct verb by 1.4 to 1.6 and 1.1 to 1.4 nats across the three models, which is as much as the whole margin (1.0 to 1.4 nats), so after erasure the model no longer prefers the correct verb. Erasing random information of the same size reduced it by only about 0.01. The reverse test adds the plural-minus-singular direction to a singular sentence (and subtracts it from a plural one), and measures how much of the verb choice flips (1 means as completely as when the subject really changes), as shown in Table~\ref{tab:steer} and Figure~\ref{fig:where}c.
+
+\begin{table}[t]
+\caption{WikiText-103, three seeds, final checkpoint: fraction of the verb choice that flips when the number direction is added at normal, half, and double strength (smallest to largest across the three models and the layers listed), and when a random direction of the same length is added instead.}
+\label{tab:steer}
+\centering\fontsize{10}{12.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth} c >{\raggedright\arraybackslash}p{0.24\linewidth} c c c@{}}
+\toprule
+\textbf{Where the direction is added} & \textbf{Layers} & \textbf{Normal} & \textbf{Half} & \textbf{Double} & \textbf{Random}\\
+\midrule
+At the subject word & 0 to 3 & 0.90 to 0.97 & 0.48 to 0.52 & 1.2 to 1.6 & under 0.3\\
+At the subject word & 4 to 6 & 0.20 to 0.30 (0.94 at layer 4, seed 2) & 0.10 to 0.48 & 0.3 to 1.6 & under 0.1\\
+At the last word before the verb & 4 to 6 & 0.65 to 0.95 (0.14 at layer 4, seed 2) & 0.07 to 0.47 & 0.3 to 1.8 & under 0.2\\
+At the last word before the verb & 0 to 2 & about 0 & about 0 & about 0 & about 0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The effect grows in proportion to the strength, and a random direction of the same length does much less, so the number information is not only needed for the verb choice but is enough to change it, at the same places where swapping hidden states had its effect. The one difference between models is which layer the hand-off from subject word to last word happens at: it is layer 4 in the third model and layer 5 in the other two.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_where.pdf}
+\caption{Agreement, and where the number lives (WikiText-103 model, seed 0). (a) Agreement accuracy at the end of training by sentence type; ``same'' and ``opp.'' mean a nearby noun with the same or the opposite number as the subject, ``2 opp.'' means two such nouns, and ``rel.\ clause'' means a relative clause. (b) Swapping the hidden state at one layer between a sentence and its opposite-number twin: the number is carried by early layers at the subject word and by later layers at the last word before the verb. (c) Adding the number direction flips the verb choice about as fully as really changing the subject (1 means fully flipped), while a random direction of the same length does nothing.}
+\label{fig:where}
+\end{figure}
+
+\subsubsection*{An extra test: is the number signal shared with determiner-noun agreement?}
+
+Subject-verb agreement is one place where the model must track singular versus plural. Another is determiner-noun agreement: after ``these'' the next word should be ``books'', not ``book''. If the model used one shared number signal for both, then a probe trained on subject-verb sentences should also read the number of ``this'' and ``these'', and adding the subject-verb number direction at the determiner should push the next noun toward the other number. We tested this on the same three models with sentences that end at a determiner (``She looked at these'') and the same kind of margin as before, between the matching and the other form of a noun (Figure~\ref{fig:det}).
+
+The first result is clear. Determiner-noun agreement is learned much earlier than subject-verb agreement: accuracy reaches 0.75 by step 400 to 510 in all three models, against steps 2,100 to 3,100 for subject-verb agreement, and ends at 0.85 to 0.87 (Figure~\ref{fig:det}a). The second result is not. A probe trained on subject number in subject-verb sentences separates ``this'' from ``these'' almost perfectly in layers 0 to 3 (score 1.00, where 0.5 is chance), but this test is easy: only four determiner words are used, and the untrained model of one seed already scores above 0.9 in some layers (Figure~\ref{fig:det}b), so it does not show that training built a shared signal. Adding the subject-verb number direction at the determiner flips only 0.06 to 0.25 of the noun choice, against 1.0 when the subject really changes, and random directions reach up to 0.14 (Figure~\ref{fig:det}c). So the subject-verb number direction does little at the determiner. Our reading is that determiner-noun agreement is learned separately and early, and that we found no clear evidence that it shares the subject-verb number direction. A larger set of determiners and more controls would be needed to say more.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_det.pdf}
+\caption{Determiner-noun agreement (``this book'' versus ``these books'') in the three WikiText-103 models; lines are the mean over models and shading the range. (a) Accuracy over training: determiner-noun agreement (purple) is learned within about 500 steps, long before subject-verb agreement (blue); one line per model. (b) A probe trained on subject number in subject-verb sentences, scored on separating ``this'' from ``these'' (0.5 is chance), for the trained models and the untrained ones. (c) Adding the subject-verb number direction at the determiner flips only a small fraction of the noun choice (1 means fully flipped), only a little more than a random direction of the same length.}
+\label{fig:det}
+\end{figure}
+
+\subsection{Discussion: what worked, what did not, and limits}
+
+\textbf{What worked.} In both settings, the number of the subject was readable before the model used it: by about 80 to 210 steps in the generated grammar (all six comparisons across three seeds), and by 1,400 to 3,000 steps on WikiText-103 (all six comparisons across three seeds). The distractor noun's number gave the intended contrast, readable and not used, so the causal test can answer ``no''. The patching, head-ablation, erasure and steering results agree with one another about where the number is held and how it reaches the verb. The same pipeline gave a sharp transition on the small grammar and a gradual one on real text, which suggests the measurements are not tied to one kind of learning curve.
+
+\textbf{A likely explanation (not tested here).} Singular and plural words predict different things in ordinary text, so the model probably learns to tell them apart early for general reasons. Using that information to choose a verb requires a separate mechanism, in which a few attention heads carry the number from the subject to the position where the verb is chosen, and that takes longer to form. The patching and head results fit this picture but do not prove it. Note that the causal onset follows the behavior closely by construction, because the effect of erasing is measured on agreement itself. The informative quantity is how much earlier the information becomes readable.
+
+\textbf{Limitations.}
+\begin{itemize}
+\item \textbf{Few seeds.} Each setting uses three seeds, so the intervals are wide; the individual values are shown for that reason.
+\item \textbf{Small model, partly learned skill.} The model has about 7 million parameters and reaches 0.75 accuracy, failing when a nearby noun has the opposite number. The results describe how a partially learned skill appears and may not carry over to larger models.
+\item \textbf{``Readable'' is defined by one kind of probe.} A linear probe may be reading shallow cues, such as plural word endings, so early readability does not mean the model understands number. Testing on unseen nouns reduces this but does not remove it, and information that is not linearly readable is not measured.
+\item \textbf{Choices made after seeing early results.} The minimum-change requirements, and measuring decodability by accuracy against the untrained model instead of accuracy minus a random-label control probe, were adopted after early results. The control probe scored 92 to 98\% on the real-text model for some features, so it did not separate real structure from memorization, and we dropped it. The lag also depends on the half-way threshold, which is a convention for gradual curves.
+\item \textbf{One skill, templated test sentences.} Subject-verb agreement was studied end to end, determiner-noun agreement only briefly, and bracket and quote closing was not done. A part-of-speech probe was built but scored 100\% even on the untrained model, because a probe can read which word it is, so it measured nothing, and longer-range syntax was not completed. The test sentences are generated from templates, which differ from the Wikipedia text the model was trained on.
+\item \textbf{Steering tested at one checkpoint.} The adding-the-information test, and its determiner version, were run only on the final checkpoint of each model (the determiner test also at earlier checkpoints, for probes and accuracy). The determiner test uses only four determiner words and does not settle whether the skills share a number signal.
+\end{itemize}
+
+% ---------------------------------------------------------------- references
+\section*{References}
+
+\textbf{Technical papers}
+
+\refitem{Olsson, C., et al. (2022). In-context Learning and Induction Heads. \href{https://arxiv.org/abs/2209.11895}{arXiv:2209.11895}}
+\refitem{Giulianelli, M., Harding, J., Mohnert, F., Hupkes, D., and Zuidema, W. (2018). Under the Hood: Using Diagnostic Classifiers to Investigate and Improve how Language Models Track Agreement Information. \href{https://arxiv.org/abs/1808.08079}{arXiv:1808.08079}}
+\refitem{Hao, Y. (2023). Verb Conjugation in Transformers Is Determined by Linear Encodings of Subject Number. \href{https://arxiv.org/abs/2310.15151}{arXiv:2310.15151}}
+\refitem{Jin, C., et al. (2023). Emergent Representations of Program Semantics in Language Models Trained on Programs. \href{https://arxiv.org/abs/2305.11169}{arXiv:2305.11169}}
+\refitem{TRACE: Training and Inference-Time Interpretability Analysis for Language Models (2025). \href{https://arxiv.org/abs/2507.03668}{arXiv:2507.03668}}
+\refitem{Crosscoding Through Time: Tracking Emergence and Consolidation of Linguistic Representations Throughout LLM Pretraining (2025).}
+\refitem{Hewitt, J. and Liang, P. (2019). Designing and Interpreting Probes with Control Tasks. \href{https://arxiv.org/abs/1909.03368}{arXiv:1909.03368}}
+\refitem{Elazar, Y., et al. (2021). Amnesic Probing: Behavioral Explanation with Amnesic Counterfactuals. \href{https://arxiv.org/abs/2006.00995}{arXiv:2006.00995}}
+\refitem{Belrose, N., et al. (2023). LEACE: Perfect Linear Concept Erasure in Closed Form. \href{https://arxiv.org/abs/2306.03819}{arXiv:2306.03819}}
+\refitem{Vig, J., et al. (2020). Investigating Gender Bias in Language Models Using Causal Mediation Analysis. \href{https://arxiv.org/abs/2004.12265}{arXiv:2004.12265}}
+\refitem{Finlayson, M., et al. (2021). Causal Analysis of Syntactic Agreement Mechanisms in Neural Language Models. \href{https://arxiv.org/abs/2106.06087}{arXiv:2106.06087}}
+\refitem{Merity, S., et al. (2016). Pointer Sentinel Mixture Models. \href{https://arxiv.org/abs/1609.07843}{arXiv:1609.07843}}
+\textbf{Software.} PyTorch (model and training); Hugging Face \texttt{tokenizers} (subword vocabulary) and \texttt{datasets} (loading WikiText); scikit-learn (linear probes); NumPy, pandas and matplotlib (analysis and figures). LEACE was reimplemented by the team from the paper. Code: \href{https://github.com/angelinaa-chen/training-dynamics-interp}{github.com/angelinaa-chen/training-dynamics-interp}.
+
+\textbf{Data.} WikiText-103 (Merity et al., 2016), from Hugging Face; the generated grammar is our own.
+
+\end{document}
