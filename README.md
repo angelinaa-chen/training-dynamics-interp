@@ -32,6 +32,28 @@ between those two moments.
 - **Determiner-noun agreement ("this book" / "these books")** is learned much earlier than subject-verb
   agreement, but we found no clear evidence that the two share a number direction.
 
+## Contributions and significance
+
+**Contributions**
+
+- **Timing across training.** Most interpretability work studies a finished model. We follow the same model
+  through training and measure when a feature becomes readable and when the model starts to depend on it, and
+  we report the gap between them as the lag.
+- **Careful measurement.** Probes are tested on unseen nouns and compared with the untrained model. Every
+  causal test (erasing, swapping, adding the information, switching off attention heads) has a random control
+  of the same size, and a distractor noun checks that the causal test can answer "no".
+- **A pipeline and open results.** Training, probing, interventions and lag analysis in one codebase, with
+  every checkpoint and result file released.
+
+**Why it matters.** Finding a feature inside a model does not show the model uses it. Here the number was
+readable almost immediately but only used thousands of steps later, so probing alone would have overstated
+what the model depends on.
+
+**What this does not show.** That readable does not mean used is not new; earlier work raises it (see the
+report's references). What is new is the timing across training. The models are small and the skill is only
+partly learned, there are three seeds, and one skill was studied end to end. The determiner-noun test was
+inconclusive, so we make no claim about a general rule.
+
 ## Method
 
 ![What is measured](docs/img/fig_method.png)
