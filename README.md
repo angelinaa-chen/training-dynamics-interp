@@ -9,6 +9,8 @@ predict the right verb. The headline measurement is the **lag** between those tw
 
 Team: Angelina Chen, Falak Raheja, Amy Wang. Full proposal: [docs/proposal.md](docs/proposal.md).
 
+Checkpoints and result files for all runs: [huggingface.co/angelinachen/training-dynamics-interp](https://huggingface.co/angelinachen/training-dynamics-interp).
+
 ## The idea in three measurements
 
 For every saved checkpoint we measure:
