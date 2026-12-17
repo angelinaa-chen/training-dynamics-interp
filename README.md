@@ -12,7 +12,7 @@
 
 ## Overview
 
-**Does a language model use a piece of information as soon as it can represent it?**
+**Do transformers causally rely on linguistic features as soon as they become decodable, or does the use emerge later in training?**
 
 We train small transformer language models from scratch and track, checkpoint by checkpoint, when a
 grammatical feature first becomes *readable* from the model's internal values and when the model first
