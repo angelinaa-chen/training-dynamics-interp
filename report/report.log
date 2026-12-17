@@ -1,15 +1,16 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.4)  16 DEC 2026 04:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.16)  17 DEC 2026 03:18
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**report.tex
-(./report.tex
-LaTeX2e <2026-06-01>
-L3 programming layer <2026-09-09>
-(/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
-(/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/base/size10.clo
-File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+**/Users/amjiao/fa26/cs4701/training-dynamics-interp/report/report.tex
+(/Users/amjiao/fa26/cs4701/training-dynamics-interp/report/report.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-02>
+(/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count276
 \c@section=\count277
@@ -19,15 +20,17 @@ File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 \c@subparagraph=\count281
 \c@figure=\count282
 \c@table=\count283
-\abovecaptionskip=\skip49
-\belowcaptionskip=\skip50
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
 \bibindent=\dimen150
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty
 Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
-Package: keyval 2026-05-17 v1.15 key=value parser (DPC)
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count284
 )
@@ -43,33 +46,33 @@ LaTeX Info: Redefining \textls on input line 1449.
 LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
 \MT@listname@count=\count286
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def
 File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
 LaTeX Info: Redefining \lsstyle on input line 944.
 LaTeX Info: Redefining \lslig on input line 944.
-\MT@outer@space=\skip51
+\MT@outer@space=\skip52
 )
 Package microtype Info: Loading configuration file microtype.cfg.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg
 File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
 )
 LaTeX Info: Redefining \microtypesetup on input line 3065.
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
-Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen152
 \Gin@req@width=\dimen153
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen154
 \lightrulewidth=\dimen155
@@ -88,16 +91,16 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count289
 \@lastruleclass=\count290
 \@thisrulewidth=\dimen166
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/tools/tabularx.sty
-Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/tools/array.sty
-Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2026-06-01 v2.12a `tabularx' package (DPC)
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/tools/array.sty
+Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
 \col@sep=\dimen167
 \ar@mcellbox=\box54
 \extrarowheight=\dimen168
 \NC@list=\toks20
-\extratabsurround=\skip52
-\backup@length=\skip53
+\extratabsurround=\skip53
+\backup@length=\skip54
 \ar@cellbox=\box55
 )
 \TX@col@width=\dimen169
@@ -107,131 +110,131 @@ Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
 \TX@delta=\dimen173
 \TX@cols=\count291
 \TX@ftn=\toks21
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
-Package: hyperref 2026-06-17 v7.01r Hypertext links for LaTeX
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
-Package: iftex 2024/12/12 v1.0g TeX engine tests
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-12-01 v7.01u Hypertext links for LaTeX
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2026/11/17 v1.0h TeX engine tests
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO)
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-)) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
+)) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty
-Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty
+Package: nameref 2026-11-03 v2.60 Cross-referencing by name of section
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
-Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
-Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
 ))
 \c@section@level=\count292
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
 \@linkdim=\dimen174
 \Hy@linkcounter=\count293
 \Hy@pagecounter=\count294
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
-File: pd1enc.def 2026-06-17 v7.01r Hyperref: PDFDocEncoding definition (HO)
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-12-01 v7.01u Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count295
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
-File: puenc.def 2026-06-17 v7.01r Hyperref: PDF Unicode definition (HO)
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-12-01 v7.01u Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
 )
-Package hyperref Info: Hyper figures OFF on input line 4199.
-Package hyperref Info: Link nesting OFF on input line 4204.
-Package hyperref Info: Hyper index ON on input line 4207.
-Package hyperref Info: Plain pages OFF on input line 4214.
-Package hyperref Info: Backreferencing OFF on input line 4219.
+Package hyperref Info: Hyper figures OFF on input line 4198.
+Package hyperref Info: Link nesting OFF on input line 4203.
+Package hyperref Info: Hyper index ON on input line 4206.
+Package hyperref Info: Plain pages OFF on input line 4213.
+Package hyperref Info: Backreferencing OFF on input line 4218.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
-Package hyperref Info: Bookmarks ON on input line 4466.
+Package hyperref Info: Bookmarks ON on input line 4465.
 \c@Hy@tempcnt=\count296
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/url/url.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-LaTeX Info: Redefining \url on input line 4805.
+LaTeX Info: Redefining \url on input line 4807.
 \XeTeXLinkMargin=\dimen175
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
 \Fld@menulength=\count297
 \Field@Width=\dimen176
 \Fld@charsize=\dimen177
-Package hyperref Info: Hyper figures OFF on input line 6091.
-Package hyperref Info: Link nesting OFF on input line 6096.
-Package hyperref Info: Hyper index ON on input line 6099.
-Package hyperref Info: backreferencing OFF on input line 6106.
-Package hyperref Info: Link coloring OFF on input line 6111.
-Package hyperref Info: Link coloring with OCG OFF on input line 6116.
-Package hyperref Info: PDF/A mode OFF on input line 6121.
+Package hyperref Info: Hyper figures OFF on input line 6093.
+Package hyperref Info: Link nesting OFF on input line 6098.
+Package hyperref Info: Hyper index ON on input line 6101.
+Package hyperref Info: backreferencing OFF on input line 6108.
+Package hyperref Info: Link coloring OFF on input line 6113.
+Package hyperref Info: Link coloring with OCG OFF on input line 6118.
+Package hyperref Info: PDF/A mode OFF on input line 6123.
 \Hy@abspage=\count298
 \c@Item=\count299
 \c@Hfootnote=\count300
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def
-File: hpdftex.def 2026-06-17 v7.01r Hyperref driver for pdfTeX
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-12-01 v7.01u Hyperref driver for pdfTeX
 \Fld@listcount=\count301
 \c@bookmark@seq@number=\count302
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
 )
-\Hy@SectionHShift=\skip54
+\Hy@SectionHShift=\skip55
 ) (./reportstyle.sty
 Package: reportstyle 2025/10/29 v2.0 ICML Conference Style File
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/psnfss/times.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/psnfss/times.sty
 Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
 ) (./fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
-\f@nch@headwidth=\skip55
-\f@nch@offset@elh=\skip56
-\f@nch@offset@erh=\skip57
-\f@nch@offset@olh=\skip58
-\f@nch@offset@orh=\skip59
-\f@nch@offset@elf=\skip60
-\f@nch@offset@erf=\skip61
-\f@nch@offset@olf=\skip62
-\f@nch@offset@orf=\skip63
-\f@nch@height=\skip64
-\f@nch@footalignment=\skip65
-\f@nch@widthL=\skip66
-\f@nch@widthC=\skip67
-\f@nch@widthR=\skip68
+\f@nch@headwidth=\skip56
+\f@nch@offset@elh=\skip57
+\f@nch@offset@erh=\skip58
+\f@nch@offset@olh=\skip59
+\f@nch@offset@orh=\skip60
+\f@nch@offset@elf=\skip61
+\f@nch@offset@erf=\skip62
+\f@nch@offset@olf=\skip63
+\f@nch@offset@orf=\skip64
+\f@nch@height=\skip65
+\f@nch@footalignment=\skip66
+\f@nch@widthL=\skip67
+\f@nch@widthC=\skip68
+\f@nch@widthR=\skip69
 \@temptokenb=\toks22
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -245,15 +248,15 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 Package: algorithm 
 
 Document Style `algorithm' - floating environment
-(/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/float/float.sty
+(/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count303
 \float@exts=\toks23
 \float@box=\box56
 \@float@everytoks=\toks24
 \@floatcapt=\box57
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/base/ifthen.sty
-Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2026-06-01 v1.1e Standard LaTeX ifthen package (DPC)
 )
 \@float@every@algorithm=\toks25
 \c@algorithm=\count304
@@ -261,37 +264,37 @@ Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 Package: algorithmic 
 
 Document Style `algorithmic' - environment
-(/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/tools/calc.sty
+(/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/tools/calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Acount=\count305
 \calc@Bcount=\count306
 \calc@Adimen=\dimen178
 \calc@Bdimen=\dimen179
-\calc@Askip=\skip69
-\calc@Bskip=\skip70
+\calc@Askip=\skip70
+\calc@Bskip=\skip71
 LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count307
-\calc@Cskip=\skip71
+\calc@Cskip=\skip72
 )
 \c@ALC@line=\count308
 \c@ALC@rem=\count309
-\ALC@tlm=\skip72
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/natbib/natbib.sty
+\ALC@tlm=\skip73
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
-\bibhang=\skip73
-\bibsep=\skip74
+\bibhang=\skip74
+\bibsep=\skip75
 LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count310
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/eso-pic/eso-pic.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/eso-pic/eso-pic.sty
 Package: eso-pic 2026/05/31 v3.0e eso-pic (RN)
 \ESO@tempdima=\dimen180
 \ESO@tempdimb=\dimen181
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/forloop/forloop.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/forloop/forloop.sty
 Package: forloop 2023/05/03 v3.0 For Loops for LaTeX
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/caption/caption.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/caption/caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/caption/caption3.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/caption/caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen182
 \captionmargin=\dimen183
@@ -322,49 +325,49 @@ Package hyperref Info: Option `colorlinks' set `true' on input line 194.
 \cv@tot=\count317
 \cv@tmpc@=\count318
 \cv@tmpc=\count319
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
-Package: amsmath 2026/05/19 v2.18d AMS math features
-\@mathmargin=\skip75
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2026-08-26 v2.18e AMS math features
+\@mathmargin=\skip76
 
 For additional information on amsmath, use the `?' option.
-(/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
-Package: amstext 2024/11/17 v2.01 AMS text
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
+(/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2026/06/26 v2.01 AMS text
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks26
 \ex@=\dimen193
-)) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
+)) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen194
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count320
 LaTeX Info: Redefining \frac on input line 233.
 \uproot@=\count321
 \leftroot@=\count322
-LaTeX Info: Redefining \overline on input line 398.
-LaTeX Info: Redefining \colon on input line 409.
+LaTeX Info: Redefining \overline on input line 370.
+LaTeX Info: Redefining \colon on input line 381.
 \classnum@=\count323
 \DOTSCASE@=\count324
-LaTeX Info: Redefining \ldots on input line 495.
-LaTeX Info: Redefining \dots on input line 498.
-LaTeX Info: Redefining \cdots on input line 619.
+LaTeX Info: Redefining \ldots on input line 467.
+LaTeX Info: Redefining \dots on input line 470.
+LaTeX Info: Redefining \cdots on input line 591.
 \Mathstrutbox@=\box61
 \strutbox@=\box62
-LaTeX Info: Redefining \big on input line 721.
-LaTeX Info: Redefining \Big on input line 722.
-LaTeX Info: Redefining \bigg on input line 723.
-LaTeX Info: Redefining \Bigg on input line 724.
+LaTeX Info: Redefining \big on input line 693.
+LaTeX Info: Redefining \Big on input line 694.
+LaTeX Info: Redefining \bigg on input line 695.
+LaTeX Info: Redefining \Bigg on input line 696.
 \big@size=\dimen195
-LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
-LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OML on input line 714.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 715.
 \macc@depth=\count325
-LaTeX Info: Redefining \bmod on input line 904.
-LaTeX Info: Redefining \pmod on input line 909.
-LaTeX Info: Redefining \smash on input line 939.
-LaTeX Info: Redefining \relbar on input line 969.
-LaTeX Info: Redefining \Relbar on input line 970.
+LaTeX Info: Redefining \bmod on input line 876.
+LaTeX Info: Redefining \pmod on input line 881.
+LaTeX Info: Redefining \smash on input line 911.
+LaTeX Info: Redefining \relbar on input line 941.
+LaTeX Info: Redefining \Relbar on input line 942.
 \c@MaxMatrixCols=\count326
 \dotsspace@=\muskip18
 \c@parentequation=\count327
@@ -381,46 +384,46 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \totwidth@=\dimen256
 \lineht@=\dimen257
 \@envbody=\toks29
-\multlinegap=\skip76
-\multlinetaggap=\skip77
+\multlinegap=\skip77
+\multlinetaggap=\skip78
 \mathdisplay@stack=\toks30
-LaTeX Info: Redefining \[ on input line 2965.
-LaTeX Info: Redefining \] on input line 2966.
+LaTeX Info: Redefining \[ on input line 2937.
+LaTeX Info: Redefining \] on input line 2938.
 )
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 41.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 42.
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
-File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-12-02 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count332
 ) (./report.aux)
 \openout1 = `report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Info: Redefining \microtypecontext on input line 41.
-Package microtype Info: Applying patch `item' on input line 41.
-Package microtype Info: Applying patch `toc' on input line 41.
-Package microtype Info: Applying patch `eqnum' on input line 41.
-Package microtype Info: Applying patch `footnote' on input line 41.
-Package microtype Info: Applying patch `verbatim' on input line 41.
-LaTeX Info: Redefining \microtypesetup on input line 41.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Info: Redefining \microtypecontext on input line 42.
+Package microtype Info: Applying patch `item' on input line 42.
+Package microtype Info: Applying patch `toc' on input line 42.
+Package microtype Info: Applying patch `eqnum' on input line 42.
+Package microtype Info: Applying patch `footnote' on input line 42.
+Package microtype Info: Applying patch `verbatim' on input line 42.
+LaTeX Info: Redefining \microtypesetup on input line 42.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -431,21 +434,21 @@ Package microtype Info: Patching command `\showhyphens'.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
-) (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+) (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/grfext/grfext.sty
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/grfext/grfext.sty
 Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
 )
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
 Package grfext Info: Graphics extension search list:
 (grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps]
 (grfext)             \AppendGraphicsExtensions on input line 504.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring ON on input line 41.
+Package hyperref Info: Link coloring ON on input line 42.
  (./report.out) (./report.out)
 \@outlinefile=\write3
 \openout3 = `report.out'.
@@ -453,91 +456,96 @@ Package hyperref Info: Link coloring ON on input line 41.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
 \c@@affilcornell=\count333
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 47.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 48.
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <5.5> not available
-(Font)              size <5> substituted on input line 47.
+(Font)              size <5> substituted on input line 48.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <5.5> not available
-(Font)              size <5> substituted on input line 47.
+(Font)              size <5> substituted on input line 48.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <5.5> not available
-(Font)              size <5> substituted on input line 47.
+(Font)              size <5> substituted on input line 48.
 
 
-Package hyperref Warning: Ignoring empty anchor on input line 58.
+Package hyperref Warning: Ignoring empty anchor on input line 59.
 
-LaTeX Font Info:    Trying to load font information for OML+ptm on input line 58.
-(/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/psnfss/omlptm.fd
+LaTeX Font Info:    Trying to load font information for OML+ptm on input line 59.
+(/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/psnfss/omlptm.fd
 File: omlptm.fd 
 )
 LaTeX Font Info:    Font shape `OML/ptm/m/n' in size <9> not available
-(Font)              Font shape `OML/cmm/m/it' tried instead on input line 58.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
+(Font)              Font shape `OML/cmm/m/it' tried instead on input line 59.
+<figures/fig_method.pdf, id=40, 487.8225pt x 271.0125pt>
+File: figures/fig_method.pdf Graphic file (type pdf)
+<use figures/fig_method.pdf>
+Package pdftex.def Info: figures/fig_method.pdf  used on input line 80.
+(pdftex.def)             Requested size: 487.8225pt x 271.01596pt.
  [1
 
 
 
-{/Users/angelinachen/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
-<figures/fig_method.pdf, id=50, 487.8225pt x 271.0125pt>
-File: figures/fig_method.pdf Graphic file (type pdf)
-<use figures/fig_method.pdf>
-Package pdftex.def Info: figures/fig_method.pdf  used on input line 86.
-(pdftex.def)             Requested size: 487.8225pt x 271.01596pt.
- [2 <./figures/fig_method.pdf>] [3] [4]
-<figures/fig_curves.pdf, id=120, 452.68086pt x 195.95723pt>
+{/Users/amjiao/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/amjiao/Library/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}] [2 <./figures/fig_method.pdf>] [3] [4]
+Underfull \vbox (badness 2846) has occurred while \output is active []
+
+ [5]
+Underfull \vbox (badness 3601) has occurred while \output is active []
+
+ [6]
+<figures/fig_curves.pdf, id=128, 452.68086pt x 195.95723pt>
 File: figures/fig_curves.pdf Graphic file (type pdf)
 <use figures/fig_curves.pdf>
-Package pdftex.def Info: figures/fig_curves.pdf  used on input line 210.
+Package pdftex.def Info: figures/fig_curves.pdf  used on input line 235.
 (pdftex.def)             Requested size: 487.8225pt x 211.17914pt.
-<figures/fig_seeds.pdf, id=121, 416.7729pt x 159.78607pt>
+<figures/fig_seeds.pdf, id=129, 416.7729pt x 159.78607pt>
 File: figures/fig_seeds.pdf Graphic file (type pdf)
 <use figures/fig_seeds.pdf>
-Package pdftex.def Info: figures/fig_seeds.pdf  used on input line 217.
+Package pdftex.def Info: figures/fig_seeds.pdf  used on input line 242.
 (pdftex.def)             Requested size: 487.8225pt x 187.03427pt.
- [5]
-Underfull \vbox (badness 1297) has occurred while \output is active []
 
- [6 <./figures/fig_curves.pdf>]
-Underfull \hbox (badness 10000) in alignment at lines 247--247
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7 <./figures/fig_curves.pdf>]
+Underfull \hbox (badness 10000) in alignment at lines 272--272
 [][][][][][] 
  []
 
-<figures/fig_where.pdf, id=149, 453.27286pt x 196.4761pt>
+[8 <./figures/fig_seeds.pdf>]
+<figures/fig_where.pdf, id=167, 453.27286pt x 196.4761pt>
 File: figures/fig_where.pdf Graphic file (type pdf)
 <use figures/fig_where.pdf>
-Package pdftex.def Info: figures/fig_where.pdf  used on input line 254.
+Package pdftex.def Info: figures/fig_where.pdf  used on input line 279.
 (pdftex.def)             Requested size: 487.8225pt x 211.45952pt.
-[7 <./figures/fig_seeds.pdf>]
-<figures/fig_det.pdf, id=170, 425.60881pt x 175.72763pt>
+<figures/fig_det.pdf, id=172, 425.60881pt x 175.72763pt>
 File: figures/fig_det.pdf Graphic file (type pdf)
 <use figures/fig_det.pdf>
-Package pdftex.def Info: figures/fig_det.pdf  used on input line 267.
+Package pdftex.def Info: figures/fig_det.pdf  used on input line 292.
 (pdftex.def)             Requested size: 487.8225pt x 201.4202pt.
- [8 <./figures/fig_where.pdf>]
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 280.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9]
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 305.
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [9 <./figures/fig_det.pdf>]
-LaTeX Font Info:    Trying to load font information for OT1+lmtt on input line 305.
- (/Users/angelinachen/Library/TinyTeX/texmf-dist/tex/latex/lm/ot1lmtt.fd
+) [10 <./figures/fig_where.pdf>] [11 <./figures/fig_det.pdf>]
+LaTeX Font Info:    Trying to load font information for OT1+lmtt on input line 330.
+ (/Users/amjiao/Library/TinyTeX/texmf-dist/tex/latex/lm/ot1lmtt.fd
 File: ot1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [10{/Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rmtt.enc}] (./report.aux)
+ [12{/Users/amjiao/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rmtt.enc}] (./report.aux)
  ***********
-LaTeX2e <2026-06-01>
-L3 programming layer <2026-09-09>
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-02>
  ***********
 
 
@@ -545,21 +553,21 @@ LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.5pt have occurred.
 
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: DA97CA11D3CE6E796D0B5EAAAF17C0D6;1496.
+(rerunfilecheck)             Checksum: 3034268F025CE965BBF25C21B1EB8052;1682.
  ) 
 Here is how much of TeX's memory you used:
- 14826 strings out of 469040
- 239019 string characters out of 5455786
- 712012 words of memory out of 5000000
- 43357 multiletter control sequences out of 15000+600000
- 672041 words of font info for 315 fonts, out of 8000000 for 9000
+ 14958 strings out of 468869
+ 239579 string characters out of 5451323
+ 710817 words of memory out of 5000000
+ 43667 multiletter control sequences out of 15000+600000
+ 670967 words of font info for 305 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,13n,79p,1372b,552s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt12.pfb></Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></Users/angelinachen/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on report.pdf (10 pages, 276458 bytes).
+ 74i,13n,79p,1291b,595s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</Users/amjiao/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/amjiao/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></Users/amjiao/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/amjiao/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/amjiao/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt12.pfb></Users/amjiao/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></Users/amjiao/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></Users/amjiao/Library/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on report.pdf (12 pages, 261104 bytes).
 PDF statistics:
- 281 PDF objects out of 1000 (max. 8388607)
- 206 compressed objects within 3 object streams
+ 280 PDF objects out of 1000 (max. 8388607)
+ 207 compressed objects within 3 object streams
  44 named destinations out of 1000 (max. 500000)
- 69722 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 67682 words of extra memory for PDF output out of 74296 (max. 10000000)
 
