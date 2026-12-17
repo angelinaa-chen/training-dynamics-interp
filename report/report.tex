@@ -105,18 +105,27 @@ The WikiText-103 results are now reported across three models with different ran
 
 \subsection{Questions we asked}
 
-We asked five questions, each with a prediction that the data could contradict.
+For our evaluation, we focused on five main research questions to understand how the model learns subject-verb agreement during training, what grammatical information it represents internally and whether it actually utilizes this information when predicting the correct verb.
 \begin{enumerate}
-\item \textbf{Does the model learn agreement, and how does it appear?} On natural text, does a small model learn to choose the correct verb form, and does the skill appear abruptly or gradually? We expected it to be learned imperfectly, and to fail when a nearby noun has the opposite number.
-\item \textbf{Is number readable before it is used?} We predicted that the subject's number becomes decodable earlier than the model begins to depend on it, by a lag larger than the variation between seeds. We also predicted the reverse never happens: no feature is used before it is readable.
-\item \textbf{Is everything that is readable also used?} The number of a distractor noun is irrelevant to the correct verb. We predicted it would become readable but never be used, which shows that the causal test can answer ``no''.
-\item \textbf{Where does the number live?} At which positions and layers is the number held, and how does it travel from the subject to the place where the verb is chosen?
-\item \textbf{Is the information needed and enough?} Removing it should hurt agreement, and adding it should change the verb choice, in both cases far more than a random change of the same size.
+\item \textbf{How does the model learn subject-verb agreement over the course of training?}\\
+Our goal was to observe whether a small transformer trained on natural text could eventually learn to predict the correct verb form, and at what point this ability develops. Mainly, we wanted to see whether it develops gradually or suddenly during training. Our expectation was that the model would be able to learn subject-verb agreement to some degree. However, we hypothesized that it may face difficulties in cases where a nearby noun has a different grammatical number from the actual subject.
+\item \textbf{Does subject-number information become decodable before the model begins to utilize it?}\\
+Our goal was to observe whether information about the subject's grammatical number becomes decodable before the model actually starts utilizing it for verb prediction. We hypothesized that the model would first represent this information in a way that could be decoded, before eventually utilizing it at a later point during training. Our expectation was that the lag between these two points would be greater than the variation across random seeds. We also hypothesized that the reverse would not happen, meaning that the model would not start utilizing information before it became decodable.
+\item \textbf{Does the model utilize all the information it represents?}\\
+We also wanted to observe whether the model actually utilizes all the grammatical information it represents internally, or whether some of this information is represented but not necessarily used for predictions. For example, the grammatical number of a nearby distractor noun is not required to predict the correct verb, however the model may still represent this information internally. So, our hypothesis was that the distractor's number would become decodable, but would not actually be utilized for verb prediction. Mainly, we wanted to use this to test whether our causal interventions could distinguish between information that the model represents and information that it actually utilizes.
+\item \textbf{Where is subject-number information represented within the model?}\\
+Our goal was to identify where the information about the subject's grammatical number is represented within the model, specifically which layers and token positions contain this information. We also wanted to observe how this information is passed from the subject position to the position where the model predicts the verb, and how it is represented across the different layers.
+\item \textbf{Is the information both necessary and sufficient for subject-verb agreement?}\\
+We wanted to test whether subject-number information is actually necessary for the model to predict the correct verb, and whether introducing this information would be sufficient to change its prediction. Our hypothesis was that removing subject-number information from the model's internal representations would negatively affect its ability to select the correct verb. On the other hand, we expected that introducing this information would shift the model's verb prediction. We also expected that in both cases, the effects would be substantially larger than those produced by a random intervention of the same magnitude.
 \end{enumerate}
 
 \subsection{How we answered them}
 
-\textbf{Models and data.} The main experiments train a 6-layer, 8-head transformer (about 7 million parameters) for 20,000 steps on WikiText-103, at 64 sequences of 256 tokens per step (about 328 million tokens, 2.4 passes over the data). Checkpoints are saved densely early, spaced out later, and added automatically when the training loss changes sharply (83 checkpoints for the first model, 14 of them added this way). A second, much smaller setting uses a generated grammar (60 nouns, 20 verb pairs, six sentence types) and a 2-layer model, where the correct mechanism is known. We trained 3 models with different random seeds on the generated grammar, and 3 on WikiText-103.
+\textbf{Models and data.} For our main experiments, we trained a small transformer with 6 layers, 8 attention heads and approximately 7 million parameters from scratch on WikiText-103. The model was trained for 20,000 steps, with 64 sequences of 256 tokens per step, which is approximately 328 million tokens or 2.4 passes through the dataset.
+
+We also set up a checkpoint system to save the model more frequently early in training, and at larger intervals as training progressed, as well as automatically saving additional checkpoints at points where the training loss changed sharply. For our first model, we ended up with 83 checkpoints in total, where 14 of them were saved specifically due to changes in training loss.
+
+We also used a generated grammar consisting of 60 nouns, 20 verb pairs and six sentence types, with our aim being to test our methods in a smaller, controlled setting. We then utilized a 2-layer transformer for this setting, where the correct grammatical mechanism was already known. For both WikiText-103 and the generated grammar, we trained three models using different random seeds.
 
 \begin{table}[t]
 \caption{The three measurements.}
@@ -132,13 +141,25 @@ Causal use & Does the model depend on it? & Erase or swap the information, or sw
 \end{tabularx}
 \end{table}
 
-\textbf{Controls.} Probes are tested on nouns they never saw in training, so they cannot succeed by memorizing words, and the untrained model gives the level that chance and random structure alone produce. Every causal intervention is paired with random controls (erasing a random subspace of the same size, steering along a random direction of the same length, ablating random heads), and head ablation picks the heads on one set of sentences and is scored on another. We also measured how much erasing everywhere increases language-modeling loss, to tell a specific effect from general damage.
+\textbf{Experimental controls.} For our linear probes, we wanted to make sure that the model was actually representing grammatical information and that the probes were not simply memorizing the individual words. So, we evaluated the probes on nouns that they had not encountered during training. We also used an untrained version of the model as a baseline, since some information could already be decodable due to chance or the model's randomly initialized structure.
 
-\textbf{Onset and lag.} To compare moments in training on equal terms, we defined each curve's onset as the first step at which it has covered half of its total change and stays there for the next three checkpoints, with minimum changes required (at least 0.1 in probe accuracy; at least 1 nat for a causal effect) so that noise is not reported as an onset. The lag is the causal onset minus the decodability onset. The half-way rule was fixed before any lags were computed. The minimum-change requirements, and the choice to measure decodability by accuracy against the untrained model instead of accuracy minus a control-task probe, were added after early results showed noise-sized effects being reported as onsets and the control task being as easy as the real task; we discuss this under limitations.
+For the causal interventions, the goal was to determine whether the changes in the model's predictions were actually due to removing or modifying the specific information, or whether similar effects could also occur from random changes to the model. So, we compared our interventions against corresponding random controls, which included removing a random subspace of the same dimensionality, steering along a random direction of the same magnitude and ablating randomly selected attention heads.
+
+For the attention head ablation, we first selected the heads using one set of sentences and then evaluated the effects of removing them on a separate set of sentences. We also measured how much the overall language modeling loss increased when information was removed at every token position. This was mainly to check whether the intervention was specifically affecting subject-verb agreement, or whether it was also negatively affecting the model's general language modeling ability.
+
+\textbf{Onset and lag.} Since we are comparing the differences in behaviors and representations during training, we needed to determine when each change was beginning to emerge. So, we defined onset as the first training step where the curve reached half of its total change and remained at or beyond this threshold for the following three checkpoints.
+
+We also introduced minimum-change thresholds of at least 0.1 in probe accuracy and at least 1 nat for a causal effect, to avoid identifying small fluctuations as onsets. Then, we calculated the lag as the difference between the causal onset and the decodability onset.
+
+We had initially decided on the halfway criterion before calculating any of the lags. However, after looking at our initial results, we found that some effects which were close to noise were still being identified as onsets. So, we decided to add the minimum-change thresholds to make sure these smaller fluctuations were not being counted.
+
+We also found that for some features, the control task was just as easy for the probe as the original task. Because of this, we decided to measure decodability by comparing the probe accuracy against the untrained-model baseline, rather than subtracting the control-task probe accuracy. We discuss these methodological changes and their implications further in the limitations section.
 
 \subsection{Results on the generated grammar (3 seeds)}
 
-This setting answers whether the pipeline can find a lag at all, in a model small enough to train in minutes. Agreement jumps from chance to nearly perfect within about 70 training steps, and the step at which this happens differs a lot between seeds (798, 892, and 1,582). Table~\ref{tab:synth} gives, for each seed, the step at which each curve reaches half of its total change, and the lag between decodability and causal use. Figure~\ref{fig:curves}b shows the curves for one seed.
+For the generated grammar, our goal was to determine whether our evaluation pipeline can actually identify a lag between the points when information becomes decodable versus when the model starts utilizing it. Since we used a smaller model with less training time, we aimed towards testing whether our approach could detect this lag in the first place.
+
+We found that agreement accuracy increased from chance to nearly perfect within approx.\ 70 training steps. However, the point at which this occurred varied across 3 seeds, consisting of steps 798, 892 and 1,582. Table~\ref{tab:synth} shows the training step at which each curve reached half of its total change for each seed and the lag between decodability and causal use. Figure~\ref{fig:curves}b also shows these curves for one of the seeds.
 
 \begin{table}[t]
 \caption{Generated grammar: step (out of 3,000) at which each curve reaches half of its total change, per seed.}
@@ -157,15 +178,17 @@ Mean (95\% interval) & & lag \textbf{185} (135 to 214) & lag \textbf{124} (77 to
 \end{tabularx}
 \end{table}
 
-The number was readable before it was used in all six comparisons, by about 80 to 210 steps, which is about 9 to 24\% of the time the model needs to learn agreement. The distractor noun's number became readable at about the same time as the subject's number, but erasing it never changed the verb choice by 1 nat or more (the threshold we require for ``used''), so it was readable and not used. The intervals are wide because there are only three seeds, and each seed's value is shown so that this is visible. The agreement onset itself varies by a factor of two between seeds, much more than the lag does.
+We found that the subject's grammatical number became decodable before the model began utilizing it in all 6 comparisons, where the lag ranged from approx.\ 80 to 210 steps. This is nearly 9 to 24\% of the time required for the model to learn subject-verb agreement, and additionally we found that the distractor noun's grammatical number became decodable around the same time as the subject's number as well. However, removing this information had a negligible effect on verb prediction, where the change never reached 1 nat, which was the minimum threshold we had set to consider the information as being utilized. So, although the distractor's number could be decoded, the model didn't utilize it for verb prediction.
+
+Since we only had 3 seeds, the intervals were quite wide and this variation can be seen in the individual values for each seed in Table~\ref{tab:synth}. We also found that the onset of agreement itself varied by approx.\ a factor of two between seeds, which was much greater than the variation in the lag.
 
 \subsection{Results on WikiText-103}
 
-Three models with different random seeds were trained for 20,000 steps. Tables give each seed; the figures show the first model (seed 0) unless a caption says otherwise.
+For WikiText-103, we trained 3 models using different random seeds for 20,000 steps. The results for each seed are included in the tables, whereas the figures show the results for the first model (seed 0), unless mentioned otherwise in the caption.
 
-\subsubsection*{Question 1: agreement is learned slowly and imperfectly}
+\subsubsection*{Question 1: Agreement is learned slowly and imperfectly}
 
-Validation perplexity fell from about 8,500 (untrained) to 28.1 to 28.4 in the three models. Agreement accuracy on minimal pairs rose slowly and smoothly from chance (about 0.5) to 0.71, 0.73 and 0.75, with no sudden jump, reaching half of its gain around step 2,100, 2,700 and 3,100. At the end of training, accuracy depends strongly on the sentence type, in the same way in all three models (Table~\ref{tab:cond} and Figure~\ref{fig:where}a).
+We found that validation perplexity decreased from approx.\ 8,500 for the untrained model to 28.1--28.4 across the 3 models. Additionally, agreement accuracy on minimal pairs increased from chance (approx.\ 0.5) to 0.71, 0.73 and 0.75 for the 3 seeds. However, unlike the generated grammar setting, the improvement occurred slowly throughout training without any sudden jump in accuracy. The point at which the models reached half of their total improvement also varied across 3 seeds, consisting of steps 2,100, 2,700 and 3,100.
 
 \begin{table}[t]
 \caption{WikiText-103 models: agreement accuracy at the end of training, by sentence type, for each seed.}
@@ -182,7 +205,7 @@ Seed 2 & 0.85 & 0.96 & 0.85 & 0.67 & 0.61 & 0.50\\
 \end{tabularx}
 \end{table}
 
-The models handle simple cases and fail when a nearby noun has the opposite number, and are at chance on relative clauses. This shows it learned agreement partly, and it is why the experiments below describe a partially learned skill, not a perfect one.
+We also found that the agreement accuracy differed depending on the sentence type, where a similar pattern was observed across all 3 models, as shown in Table~\ref{tab:cond} and Figure~\ref{fig:where}a. From Table~\ref{tab:cond}, we found that the models performed relatively well on simpler sentence types. However, the accuracy decreased when a nearby noun had an opposite grammatical number from the subject, and for relative clauses, the accuracy was nearly at chance. So, although the models learned subject-verb agreement to some degree, they still faced difficulties in these cases and we considered it as a partially learned ability for our following experiments, rather than a completely learned one.
 
 \subsubsection*{Question 2: the number is readable long before it is used}
 
