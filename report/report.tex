@@ -3,6 +3,7 @@
 % \tbd{...} marks something still to be filled in or confirmed before submitting.
 
 \documentclass{article}
+\usepackage[OT1]{fontenc} % keeps the Times fonts working when built with Tectonic
 
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -159,7 +160,7 @@ We also found that for some features, the control task was just as easy for the 
 
 For the generated grammar, our goal was to determine whether our evaluation pipeline can actually identify a lag between the points when information becomes decodable versus when the model starts utilizing it. Since we used a smaller model with less training time, we aimed towards testing whether our approach could detect this lag in the first place.
 
-We found that agreement accuracy increased from chance to nearly perfect within approx.\ 70 training steps. However, the point at which this occurred varied across 3 seeds, consisting of steps 798, 892 and 1,582. Table~\ref{tab:synth} shows the training step at which each curve reached half of its total change for each seed and the lag between decodability and causal use. Figure~\ref{fig:curves}b also shows these curves for one of the seeds.
+We found that agreement accuracy increased from chance to nearly perfect within approx.\ 70 training steps. However, the point at which this occurred varied across the 3 seeds, occurring at steps 892, 1,582 and 798. Table~\ref{tab:synth} shows the training step at which each curve reached half of its total change for each seed and the lag between decodability and causal use. Figure~\ref{fig:curves}b also shows these curves for one of the seeds.
 
 \begin{table}[t]
 \caption{Generated grammar: step (out of 3,000) at which each curve reaches half of its total change, per seed.}
@@ -180,7 +181,7 @@ Mean (95\% interval) & & lag \textbf{185} (135 to 214) & lag \textbf{124} (77 to
 
 We found that the subject's grammatical number became decodable before the model began utilizing it in all 6 comparisons, where the lag ranged from approx.\ 80 to 210 steps. This is nearly 9 to 24\% of the time required for the model to learn subject-verb agreement, and additionally we found that the distractor noun's grammatical number became decodable around the same time as the subject's number as well. However, removing this information had a negligible effect on verb prediction, where the change never reached 1 nat, which was the minimum threshold we had set to consider the information as being utilized. So, although the distractor's number could be decoded, the model didn't utilize it for verb prediction.
 
-Since we only had 3 seeds, the intervals were quite wide and this variation can be seen in the individual values for each seed in Table~\ref{tab:synth}. We also found that the onset of agreement itself varied by approx.\ a factor of two between seeds, which was much greater than the variation in the lag.
+Since we only had 3 seeds, the intervals were quite wide and this variation can be seen in the individual values for each seed in Table~\ref{tab:synth}. We also found that the onset of agreement itself varied by nearly 800 steps between seeds, which was much greater than the variation in the lag (approx.\ 80 to 120 steps).
 
 \subsection{Results on WikiText-103}
 
@@ -188,7 +189,7 @@ For WikiText-103, we trained 3 models using different random seeds for 20,000 st
 
 \subsubsection*{Question 1: Agreement is learned slowly and imperfectly}
 
-We found that validation perplexity decreased from approx.\ 8,500 for the untrained model to 28.1--28.4 across the 3 models. Additionally, agreement accuracy on minimal pairs increased from chance (approx.\ 0.5) to 0.71, 0.73 and 0.75 for the 3 seeds. However, unlike the generated grammar setting, the improvement occurred slowly throughout training without any sudden jump in accuracy. The point at which the models reached half of their total improvement also varied across 3 seeds, consisting of steps 2,100, 2,700 and 3,100.
+We found that validation perplexity decreased from approx.\ 8,500 for the untrained model to 28.1--28.4 across the 3 models. Additionally, agreement accuracy on minimal pairs increased from chance (approx.\ 0.5) to 0.71, 0.73 and 0.75 across the 3 models. However, unlike the generated grammar setting, the improvement occurred slowly throughout training without any sudden jump in accuracy. The point at which the models reached half of their total improvement also varied across the 3 seeds, occurring at approx.\ steps 3,100, 2,100 and 2,700 for seeds 0, 1 and 2.
 
 \begin{table}[t]
 \caption{WikiText-103 models: agreement accuracy at the end of training, by sentence type, for each seed.}
@@ -207,7 +208,7 @@ Seed 2 & 0.85 & 0.96 & 0.85 & 0.67 & 0.61 & 0.50\\
 
 We also found that the agreement accuracy differed depending on the sentence type, where a similar pattern was observed across all 3 models, as shown in Table~\ref{tab:cond} and Figure~\ref{fig:where}a. From Table~\ref{tab:cond}, we found that the models performed relatively well on simpler sentence types. However, the accuracy decreased when a nearby noun had an opposite grammatical number from the subject, and for relative clauses, the accuracy was nearly at chance. So, although the models learned subject-verb agreement to some degree, they still faced difficulties in these cases and we considered it as a partially learned ability for our following experiments, rather than a completely learned one.
 
-\subsubsection*{Question 2: the number is readable long before it is used}
+\subsubsection*{Question 2: The number is readable long before it is used}
 
 \begin{table}[t]
 \caption{WikiText-103, three seeds: step at which each curve reaches half of its total change, and the lag between readable and used.}
@@ -242,15 +243,15 @@ Figure~\ref{fig:curves}a shows the three curves for the first model, and Figure~
 \label{fig:seeds}
 \end{figure}
 
-\subsubsection*{Question 3: readable does not mean used}
+\subsubsection*{Question 3: Readable does not mean used}
 
 The distractor noun's number was just as readable as the subject's, from about step 160 to 190, but in all three models erasing it never hurt agreement (the change was about $-0.3$ nats, slightly helpful if anything). A comparison of erasure choices makes the same point: in the first model, erasing the number direction at \emph{every} position raised language-modeling loss by 0.3 to 1.2 nats at the most affected layer, against 0.03 for erasing a random subspace, so it damaged the model generally and could not show what the model relies on. Erasing it only at the position being tested did not have this problem, which is the version we use.
 
-\subsubsection*{Question 4: where the number lives}
+\subsubsection*{Question 4: Where the number lives}
 
 Swapping hidden states between a sentence and the same sentence with the subject's number flipped shows where the number is held (Figure~\ref{fig:where}b). At the subject word, swapping in the early layers flips the verb choice almost completely (0.97, 0.97, 0.95, 0.90 for layers 0 to 3 in the first model, where 1 means fully flipped), and swapping in the later layers barely matters (0.28, 0.29, 0.20 for layers 4 to 6). At the last word before the verb the pattern reverses: little effect early (about 0.2) and a large effect late (0.84, 0.90, 1.00 for layers 4 to 6). The number is read at the subject in the early layers and carried to the position where the verb is chosen by layers 4 to 6. The other two models show the same pattern (layers 0 to 3 at the subject word give 0.96 to 1.00, and the last word's late layers give 0.96 to 1.02, though the switch from early to late layers comes one layer later in the third model). Separately, switching off the two most important attention heads reduced the agreement margin by 0.95 nats out of 1.23, 0.78 out of 1.04, and 1.19 out of 1.39 in the three models, against 0.02 to 0.15 for random pairs of heads, so a few heads do most of the work.
 
-\subsubsection*{Question 5: the number information is needed and enough}
+\subsubsection*{Question 5: The number information is needed and enough}
 
 Erasing the subject's number at the subject word or the last word reduced the model's preference for the correct verb by 1.4 to 1.6 and 1.1 to 1.4 nats across the three models, which is as much as the whole margin (1.0 to 1.4 nats), so after erasure the model no longer prefers the correct verb. Erasing random information of the same size reduced it by only about 0.01. The reverse test adds the plural-minus-singular direction to a singular sentence (and subtracts it from a plural one), and measures how much of the verb choice flips (1 means as completely as when the subject really changes), as shown in Table~\ref{tab:steer} and Figure~\ref{fig:where}c.
 
