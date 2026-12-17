@@ -189,7 +189,7 @@ For WikiText-103, we trained 3 models using different random seeds for 20,000 st
 
 \subsubsection*{Question 1: Agreement is learned slowly and imperfectly}
 
-We found that validation perplexity decreased from approx.\ 8,500 for the untrained model to 28.1--28.4 across the 3 models. Additionally, agreement accuracy on minimal pairs increased from chance (approx.\ 0.5) to 0.71, 0.73 and 0.75 across the 3 models. However, unlike the generated grammar setting, the improvement occurred slowly throughout training without any sudden jump in accuracy. The point at which the models reached half of their total improvement also varied across the 3 seeds, occurring at approx.\ steps 3,100, 2,100 and 2,700 for seeds 0, 1 and 2.
+We found that validation perplexity decreased from approx.\ 8,500 for the untrained model to 28.1--28.4 across the 3 models. Additionally, agreement accuracy on minimal pairs increased from chance (approx.\ 0.5) to 0.71, 0.73 and 0.75 for the 3 seeds. However, unlike the generated grammar setting, the improvement occurred slowly throughout training without any sudden jump in accuracy. The point at which the models reached half of their total improvement also varied across 3 seeds, consisting of steps 2,100, 2,700 and 3,100.
 
 \begin{table}[t]
 \caption{WikiText-103 models: agreement accuracy at the end of training, by sentence type, for each seed.}
