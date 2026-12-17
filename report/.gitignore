@@ -3,5 +3,6 @@
 *.fls
 *.fdb_latexmk
 *.out
+*.synctex.gz
 *.pdf
 report_old_style.tex
